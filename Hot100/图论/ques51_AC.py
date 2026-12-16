@@ -30,17 +30,17 @@ def solution(grid):
 
             for dx, dy in directions:
                 nx, ny = x + dx, y + dy
-                if nx >= 0 and nx < len(grid) and ny >= 0 and ny < len(grid[0]) and grid[nx][ny] == '1':
+                if 0 <= nx < len(grid) and 0 <= ny < len(grid[0]) and grid[nx][ny] == '1':
                     q.append([nx, ny])
                     grid[nx][ny] = '0'
 
         return 1
 
 
-    for i in range(len(grid)):
-        for j in range(len(grid[0])):
-            if grid[i][j] == '1':
-                count += bfs(i, j)
+    for m in range(len(grid)):
+        for n in range(len(grid[0])):
+            if grid[m][n] == '1':
+                count += bfs(m, n)
 
 
     return count
